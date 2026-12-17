@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمونه‌کارها | یادگاران</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f7fb;
+      color: #17243b;
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      background: #101d35;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .back-link {
+      color: white;
+      border: 1px solid #71809b;
+      padding: 8px 18px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      background: #fff;
+      color: #101d35;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #101d35, #244b80);
+      color: white;
+      text-align: center;
+      padding: 85px 20px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #dce6f5;
+      font-size: 17px;
+    }
+
+    .projects {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #142440;
+    }
+
+    .section-title p {
+      color: #71809a;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(20, 36, 64, 0.08);
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(20, 36, 64, 0.14);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: 0.4s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .project-content h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: #172b4d;
+    }
+
+    .project-content p {
+      color: #71809a;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .project-button {
+      display: inline-block;
+      background: #245da5;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .project-button:hover {
+      background: #173d70;
+    }
+
+    .contact-section {
+      background: #e8eef7;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .contact-section h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .contact-section p {
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: #101d35;
+      color: white;
+      padding: 13px 30px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .contact-button:hover {
+      background: #245da5;
+    }
+
+    footer {
+      background: #101d35;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 22px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px 5%;
+      }
+
+      .hero {
+        padding: 65px 20px;
+      }
+
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .projects {
+        padding: 55px 6%;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card img {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">یادگاران</a>
+    <a href="index.html" class="back-link">بازگشت به صفحه اصلی</a>
+  </header>
+
+  <section class="hero">
+    <h1>نمونه‌کارهای ما</h1>
+    <p>
+      هر کسب‌وکار به یک وب‌سایت حرفه‌ای و متناسب با هویت خودش نیاز دارد.
+      در این بخش با چند نمونه از طراحی‌های ما آشنا شوید.
+    </p>
+  </section>
+
+  <section class="projects" id="projects">
+
+    <div class="section-title">
+      <h2>طرح‌های پیشنهادی ما</h2>
+      <p>برای هر نوع کسب‌وکار، یک طراحی متفاوت و کاربردی</p>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <img src="images/corporate.jpg" alt="نمونه طراحی سایت شرکتی">
+        <div class="project-content">
+          <h3>وب‌سایت شرکتی</h3>
+          <p>
+            طراحی حرفه‌ای برای معرفی شرکت، خدمات، تیم و راه‌های ارتباط با مشتریان.
+          </p>
+          <a href="corporate.html" class="project-button">
+            مشاهده جزئیات
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/store.jpg" alt="نمونه طراحی فروشگاه اینترنتی">
+        <div class="project-content">
+          <h3>فروشگاه اینترنتی</h3>
+          <p>
+            طراحی فروشگاه آنلاین با ظاهر جذاب برای معرفی محصولات و جذب مشتری.
+          </p>
+          <a href="#contact" class="project-button">
+            درخواست طراحی مشابه
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="images/developer.jpg" alt="نمونه طراحی سایت شخصی">
+        <div class="project-content">
+          <h3>وب‌سایت شخصی</h3>
+          <p>
+            فضایی اختصاصی برای معرفی مهارت‌ها، سوابق، فعالیت‌ها و نمونه‌کارهای شما.
+          </p>
+          <a href="personal.html" class="project-button">
+            مشاهده جزئیات
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>به یک وب‌سایت حرفه‌ای نیاز دارید؟</h2>
+    <p>
+      نوع وب‌سایت موردنظرتان را به ما بگویید تا درباره طراحی آن صحبت کنیم.
+    </p>
+    <a href="index.html#contact" class="contact-button">
+      درخواست طراحی سایت
+    </a>
+  </section>
+
+  <footer>
+    <p>© تمامی حقوق برای وب‌سایت یادگاران محفوظ است.</p>
+  </footer>
+
+</body>
+</html>

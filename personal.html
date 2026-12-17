@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>وب‌سایت شخصی | یادگاران</title>
+  <meta name="description" content="معرفی مهارت‌ها و تخصص‌های طراحی وب در مجموعه یادگاران.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #101827;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: Tahoma, sans-serif;
+      background: #101827;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .personal-header {
+      display: flex;
+      width: 100%;
+      margin: 0;
+      padding: 22px 8%;
+      background: #172235;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border: none;
+      box-shadow: none;
+      position: relative;
+      top: auto;
+    }
+
+    .personal-header h2 {
+      margin: 0;
+      color: #38bdf8;
+    }
+
+    .personal-header a,
+    .personal-footer a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .personal-header a:hover,
+    .personal-footer a:hover {
+      color: #38bdf8;
+    }
+
+    .personal-hero {
+      min-height: 480px;
+      padding: 80px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #101827, #1e3a5f);
+    }
+
+    .personal-text,
+    .personal-image {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .personal-text {
+      animation: slideIn 1s ease;
+    }
+
+    .personal-text h1 {
+      font-size: 42px;
+      line-height: 1.6;
+    }
+
+    .personal-text h1 span {
+      color: #38bdf8;
+    }
+
+    .personal-text p {
+      color: #cbd5e1;
+      line-height: 2.2;
+      font-size: 17px;
+    }
+
+    .personal-image {
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .personal-image img {
+      width: 100%;
+      max-width: 400px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+      transition: 0.5s;
+    }
+
+    .personal-image img:hover {
+      transform: scale(1.04) rotate(1deg);
+    }
+
+    .personal-button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: #38bdf8;
+      color: #101827;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .personal-button:hover {
+      background: white;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(56,189,248,0.2);
+    }
+
+    .skills {
+      padding: 75px 8%;
+      text-align: center;
+      background: #101827;
+    }
+
+    .skills h2,
+    .specialties h2 {
+      font-size: 30px;
+      margin-bottom: 35px;
+    }
+
+    .skill-list {
+      max-width: 700px;
+      margin: auto;
+      text-align: right;
+    }
+
+    .skill {
+      margin-bottom: 25px;
+    }
+
+    .skill p {
+      display: flex;
+      justify-content: space-between;
+      color: #e2e8f0;
+    }
+
+    .skill-bar {
+      height: 12px;
+      background: #29364a;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-radius: 20px;
+      animation: grow 1.5s ease;
+    }
+
+    .specialties {
+      padding: 70px 8%;
+      background: #172235;
+      text-align: center;
+    }
+
+    .specialty-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .specialty-card {
+      background: #223149;
+      padding: 35px 20px;
+      border-radius: 18px;
+      transition: 0.35s;
+    }
+
+    .specialty-card:hover {
+      transform: translateY(-8px);
+      background: #294361;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .specialty-card .symbol {
+      font-size: 40px;
+    }
+
+    .specialty-card p {
+      color: #cbd5e1;
+      line-height: 1.9;
+    }
+
+    .specialty-card .personal-button {
+      margin-top: 12px;
+      padding: 11px 20px;
+      font-size: 14px;
+    }
+
+    .personal-footer {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 30px 20px;
+      background: #0b1220;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 2;
+      border: none;
+      box-shadow: none;
+    }
+
+    .personal-footer p {
+      margin: 0;
+    }
+
+    .personal-footer a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #38bdf8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes grow {
+      from {
+        width: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .personal-hero {
+        text-align: center;
+        padding: 55px 6%;
+      }
+
+      .personal-text h1 {
+        font-size: 30px;
+      }
+
+      .specialty-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="personal-header">
+    <h2>یادگاران</h2>
+    <a href="index.html">← بازگشت به صفحه اصلی</a>
+  </header>
+
+  <section class="personal-hero">
+
+    <div class="personal-text">
+      <h1>
+        سلام، من یک <span>طراح وب</span> هستم
+      </h1>
+
+      <p>
+        من به طراحی و ساخت وب‌سایت‌های مدرن،
+        زیبا و کاربردی علاقه دارم.
+        هدف من ساخت تجربه‌ای جذاب برای کاربران است.
+      </p>
+
+      <a href="index.html#contact" class="personal-button">
+        ارتباط با من
+      </a>
+    </div>
+
+    <div class="personal-image">
+      <img src="images/developer.jpg" alt="محیط طراحی و برنامه‌نویسی">
+    </div>
+
+  </section>
+
+  <section class="skills">
+    <h2>مهارت‌های من</h2>
+
+    <div class="skill-list">
+
+      <div class="skill">
+        <p><span>HTML</span><span>90%</span></p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 90%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p><span>CSS</span><span>85%</span></p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 85%"></div>
+        </div>
+      </div>
+
+      <div class="skill">
+        <p><span>JavaScript</span><span>70%</span></p>
+        <div class="skill-bar">
+          <div class="skill-progress" style="width: 70%"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="specialties">
+    <h2>تخصص‌های من</h2>
+
+    <div class="specialty-list">
+
+      <div class="specialty-card">
+        <div class="symbol">💻</div>
+        <h3>طراحی وب</h3>
+        <p>ساخت وب‌سایت‌های مدرن و حرفه‌ای</p>
+        <a href="index.html#contact" class="personal-button">درخواست همکاری</a>
+      </div>
+
+      <div class="specialty-card">
+        <div class="symbol">🎨</div>
+        <h3>طراحی رابط کاربری</h3>
+        <p>ساخت ظاهر زیبا و تجربه کاربری مناسب</p>
+        <a href="index.html#contact" class="personal-button">درخواست همکاری</a>
+      </div>
+
+      <div class="specialty-card">
+        <div class="symbol">📱</div>
+        <h3>طراحی واکنش‌گرا</h3>
+        <p>نمایش صحیح سایت در موبایل و کامپیوتر</p>
+        <a href="index.html#contact" class="personal-button">درخواست همکاری</a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="personal-footer">
+    <p>تمام حقوق محفوظ است © 2026</p>
+    <a href="index.html">بازگشت به صفحه اصلی یادگاران</a>
+  </footer>
+
+</body>
+</html>

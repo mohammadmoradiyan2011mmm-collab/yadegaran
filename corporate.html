@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>طراحی سایت شرکتی | یادگاران</title>
+  <meta name="description" content="نمونه طراحی سایت شرکتی مدرن و واکنش‌گرا در مجموعه یادگاران.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Tahoma, sans-serif;
+      background: #f5f7fb;
+      color: #202b3c;
+    }
+
+    .project-header {
+      width: 100%;
+      margin: 0;
+      border: none;
+      background: #14213d;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .project-header h2 {
+      margin: 0;
+      color: white;
+    }
+
+    .project-header a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .project-header a:hover {
+      color: #61dafb;
+    }
+
+    .project-hero {
+      min-height: 480px;
+      padding: 70px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #14213d, #263f69);
+      color: white;
+      overflow: hidden;
+    }
+
+    .project-text,
+    .project-image {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .project-text {
+      animation: slideIn 1s ease;
+    }
+
+    .project-text h1 {
+      font-size: 42px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .project-text p {
+      font-size: 17px;
+      line-height: 2;
+      color: #dce5f5;
+    }
+
+    .project-image {
+      animation: fadeIn 1.3s ease;
+    }
+
+    .project-image img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      transition: transform 0.5s;
+    }
+
+    .project-image img:hover {
+      transform: scale(1.04);
+    }
+
+    .project-button {
+      display: inline-block;
+      margin: 20px 0 0 10px;
+      padding: 14px 28px;
+      background: #61dafb;
+      color: #14213d;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .project-button:hover {
+      background: white;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .project-button.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid #61dafb;
+    }
+
+    .project-button.secondary:hover {
+      background: #61dafb;
+      color: #14213d;
+    }
+
+    .project-services {
+      padding: 75px 8%;
+      text-align: center;
+      scroll-margin-top: 20px;
+    }
+
+    .project-services h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .project-services > p {
+      color: #667085;
+      line-height: 2;
+    }
+
+    .project-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: white;
+      padding: 35px 20px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+      transition: 0.35s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+    }
+
+    .project-card .symbol {
+      font-size: 38px;
+    }
+
+    .project-card h3 {
+      color: #14213d;
+    }
+
+    .project-card p {
+      color: #667085;
+      line-height: 1.9;
+    }
+
+    .project-footer {
+      width: 100%;
+      margin: 0;
+      border: none;
+      background: #14213d;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .project-footer p {
+      margin: 0 0 8px;
+    }
+
+    .project-footer a {
+      color: #61dafb;
+      text-decoration: none;
+    }
+
+    .project-footer a:hover {
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .project-hero {
+        text-align: center;
+        padding: 50px 6%;
+      }
+
+      .project-text h1 {
+        font-size: 30px;
+      }
+
+      .project-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .project-image {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="project-header">
+    <h2>یادگاران</h2>
+    <a href="index.html">← بازگشت به صفحه اصلی</a>
+  </header>
+
+  <section class="project-hero">
+    <div class="project-text">
+      <h1>طراحی سایت شرکتی حرفه‌ای</h1>
+
+      <p>
+        یک وب‌سایت مدرن و جذاب برای معرفی کسب‌وکار،
+        نمایش خدمات و جذب مشتریان بیشتر.
+      </p>
+
+      <a href="index.html#contact" class="project-button">
+        شروع همکاری
+      </a>
+
+      <a href="#services" class="project-button secondary">
+        مشاهده خدمات
+      </a>
+    </div>
+
+    <div class="project-image">
+      <img src="images/corporate.jpg" alt="نمونه طراحی سایت شرکتی">
+    </div>
+  </section>
+
+  <section class="project-services" id="services">
+    <h2>ویژگی‌های طراحی سایت شرکتی</h2>
+
+    <p>
+      یک سایت حرفه‌ای باید زیبا، سریع و استفاده از آن آسان باشد.
+    </p>
+
+    <div class="project-cards">
+
+      <div class="project-card">
+        <div class="symbol">🎨</div>
+        <h3>طراحی زیبا</h3>
+        <p>طراحی مدرن و جذاب متناسب با هویت کسب‌وکار شما.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="symbol">📱</div>
+        <h3>نمایش در موبایل</h3>
+        <p>نمایش مناسب سایت در موبایل، تبلت و کامپیوتر.</p>
+      </div>
+
+      <div class="project-card">
+        <div class="symbol">⚡</div>
+        <h3>سرعت مناسب</h3>
+        <p>ساختار بهینه برای تجربه بهتر کاربران.</p>
+      </div>
+
+    </div>
+
+    <a href="index.html#contact" class="project-button">
+      درخواست طراحی سایت شرکتی
+    </a>
+  </section>
+
+  <footer class="project-footer">
+    <p>تمام حقوق محفوظ است © 2026</p>
+    <a href="index.html">بازگشت به یادگاران</a>
+  </footer>
+
+</body>
+</html>

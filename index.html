@@ -1,0 +1,1012 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>یادگاران | طراحی سایت حرفه‌ای</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { overflow-x: hidden; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      min-height: 620px;
+      padding: 85px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 55px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56,189,248,.16), transparent 35%),
+        linear-gradient(135deg,#0b1220,#142541 60%,#101b30);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 560px;
+      text-align: right;
+      position: relative;
+      z-index: 2;
+      animation: appear 1s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56,189,248,.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56,189,248,.25);
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px,5vw,58px);
+      line-height: 1.5;
+      color: #f8fafc;
+      margin: 0 0 18px;
+    }
+
+    .hero h1 span { color: #38bdf8; display: block; }
+
+    .hero-content > p {
+      color: #b6c4d8;
+      font-size: 17px;
+      line-height: 2.2;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .hero-buttons .btn {
+      background: linear-gradient(135deg,#2563eb,#0ea5e9);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 8px 25px rgba(37,99,235,.25);
+    }
+
+    .hero-secondary-btn {
+      color: #dbeafe;
+      border: 1px solid rgba(147,197,253,.4);
+      padding: 14px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .hero-secondary-btn:hover {
+      background: rgba(56,189,248,.12);
+      border-color: #38bdf8;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 35px;
+      margin-top: 45px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats div { display: flex; flex-direction: column; gap: 8px; }
+    .hero-stats strong { color: #e2e8f0; font-size: 15px; }
+    .hero-stats small { color: #94a3b8; font-size: 12px; }
+
+    .hero-visual {
+      flex: 1;
+      max-width: 540px;
+      position: relative;
+      padding: 15px;
+      animation: appear 1.2s ease both;
+    }
+
+    .hero-image-frame {
+      padding: 12px;
+      background: #172945;
+      border: 1px solid rgba(125,211,252,.2);
+      border-radius: 28px;
+      box-shadow: 0 25px 65px rgba(0,0,0,.35);
+      transform: rotate(-2deg);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+      transition: transform .5s, box-shadow .5s;
+    }
+
+    .hero-image-frame:hover .hero-image { transform: scale(1.025); }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: -10px;
+      right: -15px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px 22px;
+      background: #172945;
+      border: 1px solid rgba(125,211,252,.2);
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.3);
+    }
+
+    .hero-floating-card > span {
+      background: rgba(56,189,248,.15);
+      color: #38bdf8;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 22px;
+    }
+
+    .hero-floating-card div { display: flex; flex-direction: column; gap: 5px; }
+    .hero-floating-card strong { color: #f1f5f9; }
+    .hero-floating-card small { color: #94a3b8; font-size: 11px; }
+
+    .service-icon {
+      width: 66px;
+      height: 66px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 18px;
+      background: linear-gradient(145deg,rgba(56,189,248,.2),rgba(37,99,235,.12));
+      border: 1px solid rgba(56,189,248,.25);
+      color: #38bdf8;
+      font-size: 29px;
+      box-shadow: 0 8px 25px rgba(37,99,235,.12);
+      transition: transform .4s, box-shadow .4s, background .4s;
+    }
+
+    .card:hover .service-icon {
+      transform: translateY(-5px) scale(1.08);
+      background: linear-gradient(145deg,rgba(56,189,248,.3),rgba(37,99,235,.2));
+      box-shadow: 0 10px 30px rgba(56,189,248,.2);
+    }
+
+    .card { transition: transform .35s, box-shadow .35s; border-radius: 18px; }
+    .card:hover { transform: translateY(-12px); box-shadow: 0 15px 35px rgba(0,0,0,.25); }
+
+    /* تعرفه خدمات */
+    .pricing {
+      padding: 85px 7%;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56,189,248,.12), transparent 45%),
+        linear-gradient(145deg,#101b30,#0b1220);
+    }
+
+    .pricing h2 {
+      color: #ffffff;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .pricing-subtitle {
+      color: #9aaac2;
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .pricing-items {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+      max-width: 1150px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      position: relative;
+      padding: 35px 25px;
+      border-radius: 20px;
+      background: linear-gradient(145deg,#172945,#101b30);
+      border: 1px solid rgba(56,189,248,.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      border-color: #38bdf8;
+      box-shadow: 0 18px 40px rgba(0,0,0,.3);
+    }
+
+    .pricing-icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: rgba(56,189,248,.13);
+      border: 1px solid rgba(56,189,248,.25);
+      font-size: 32px;
+      margin-bottom: 22px;
+    }
+
+    .pricing-card h3 {
+      color: #38bdf8;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .pricing-description {
+      color: #b5c3d8;
+      font-size: 14px;
+      line-height: 2;
+      min-height: 55px;
+    }
+
+    .pricing-price {
+      color: #f8fafc;
+      font-size: 17px;
+      font-weight: bold;
+      margin: 22px 0;
+      padding: 12px 15px;
+      width: 100%;
+      border-radius: 12px;
+      background: rgba(56,189,248,.09);
+      border: 1px solid rgba(56,189,248,.18);
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px;
+      width: 100%;
+      text-align: right;
+    }
+
+    .pricing-features li {
+      color: #cbd5e1;
+      font-size: 13px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148,163,184,.12);
+      line-height: 1.8;
+    }
+
+    .pricing-features li::before {
+      content: "✓";
+      color: #38bdf8;
+      font-weight: bold;
+      margin-left: 9px;
+    }
+
+    .pricing-btn {
+      display: inline-block;
+      margin-top: auto;
+      padding: 13px 22px;
+      width: 100%;
+      border-radius: 11px;
+      background: linear-gradient(135deg,#2563eb,#0ea5e9);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: transform .3s, box-shadow .3s;
+    }
+
+    .pricing-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(37,99,235,.3);
+    }
+
+    .portfolio-card a {
+      display: block;
+      overflow: hidden;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .portfolio-card img {
+      width: 100%;
+      display: block;
+      transition: transform .6s ease;
+    }
+
+    .portfolio-card:hover img { transform: scale(1.08); }
+
+    .portfolio-view-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-40%);
+      opacity: 0;
+      z-index: 2;
+      padding: 12px 22px;
+      background: linear-gradient(135deg,#38bdf8,#2563eb);
+      color: white;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+      box-shadow: 0 8px 25px rgba(0,0,0,.3);
+      transition: opacity .35s ease, transform .35s ease;
+      pointer-events: none;
+    }
+
+    .portfolio-card:hover .portfolio-view-btn,
+    .portfolio-card a:focus-visible .portfolio-view-btn {
+      opacity: 1;
+      transform: translate(-50%,-50%);
+    }
+
+    .portfolio-card a:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 3px;
+    }
+
+    .why-us {
+      padding: 85px 7%;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56,189,248,.12), transparent 45%),
+        linear-gradient(145deg,#101b30,#0b1220);
+    }
+
+    .why-us h2, .testimonials h2, .process h2 {
+      color: #ffffff;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .why-subtitle, .testimonials-subtitle, .process-subtitle {
+      color: #9aaac2;
+      margin-bottom: 40px;
+      font-size: 15px;
+    }
+
+    .why-items, .testimonial-items {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .why-card {
+      position: relative;
+      padding: 35px 22px;
+      border-radius: 20px;
+      background: linear-gradient(145deg,#172945,#101b30);
+      border: 1px solid rgba(148,163,184,.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .why-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(56,189,248,.6);
+      box-shadow: 0 18px 40px rgba(0,0,0,.3), 0 0 25px rgba(37,99,235,.15);
+    }
+
+    .why-icon {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg,rgba(56,189,248,.2),rgba(37,99,235,.15));
+      border: 1px solid rgba(56,189,248,.25);
+      font-size: 31px;
+      box-shadow: 0 8px 25px rgba(37,99,235,.12);
+    }
+
+    .why-card h3 {
+      color: #38bdf8;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .why-card p {
+      color: #b5c3d8;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .testimonials {
+      padding: 85px 7%;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56,189,248,.10), transparent 45%),
+        linear-gradient(145deg,#0b1220,#142541);
+    }
+
+    .testimonial-card {
+      position: relative;
+      min-height: 220px;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: right;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(56,189,248,.10), transparent 45%),
+        linear-gradient(145deg,#172945,#101b30);
+      border: 1px solid rgba(56,189,248,.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56,189,248,.6);
+      box-shadow: 0 18px 40px rgba(0,0,0,.3), 0 0 25px rgba(37,99,235,.12);
+    }
+
+    .testimonial-stars {
+      direction: ltr;
+      text-align: right;
+      color: #fbbf24;
+      font-size: 25px;
+      letter-spacing: 5px;
+      margin-bottom: 22px;
+    }
+
+    .testimonial-name {
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-text {
+      color: #9aaac2;
+      font-size: 13px;
+      line-height: 2;
+      margin: 0;
+    }
+
+    .testimonial-label {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: #7dd3fc;
+      background: rgba(56,189,248,.10);
+      border: 1px solid rgba(56,189,248,.18);
+      font-size: 11px;
+    }
+
+    /* مراحل همکاری */
+    .process {
+      padding: 85px 7%;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56,189,248,.12), transparent 45%),
+        linear-gradient(145deg,#101b30,#0b1220);
+    }
+
+    .process-items {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .process-card {
+      padding: 30px 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg,#172945,#101b30);
+      border: 1px solid rgba(56,189,248,.2);
+      box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .process-card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .process-number {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#2563eb,#0ea5e9);
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+      box-shadow: 0 8px 22px rgba(37,99,235,.3);
+    }
+
+    .process-card h3 {
+      color: #38bdf8;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .process-card p {
+      color: #b5c3d8;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .telegram-float {
+      position: fixed;
+      bottom: 25px;
+      left: 25px;
+      z-index: 9999;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg,#38bdf8,#168bd0);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 29px;
+      box-shadow: 0 8px 25px rgba(14,165,233,.4);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .telegram-float:hover {
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 12px 30px rgba(14,165,233,.55);
+    }
+
+    .telegram-float:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    .telegram-tooltip {
+      position: absolute;
+      left: 72px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #172945;
+      color: #ffffff;
+      border: 1px solid rgba(125,211,252,.25);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .telegram-float:hover .telegram-tooltip { opacity: 1; }
+
+    .btn, .contact button {
+      transition: all .3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover, .contact button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(37,99,235,.3);
+    }
+
+    header { box-shadow: 0 5px 25px rgba(0,0,0,.2); }
+    nav a { transition: color .3s, transform .3s; }
+    nav a:hover { transform: translateY(-3px); }
+
+    .contact input, .contact textarea {
+      transition: border-color .3s, box-shadow .3s;
+    }
+
+    .contact input:focus, .contact textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56,189,248,.12);
+    }
+
+    @media (max-width: 900px) {
+      .process-items { grid-template-columns: repeat(2,1fr); }
+      .pricing-items { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        padding: 65px 6%;
+        gap: 45px;
+      }
+
+      .hero-content { width: 100%; }
+      .hero-visual { width: 90%; }
+      .hero-image { height: 280px; max-width: 100%; }
+      .hero-floating-card { right: -5px; }
+      .hero-stats { gap: 20px; }
+
+      .portfolio-card:hover, .card:hover { transform: translateY(-5px); }
+
+      .portfolio-view-btn {
+        opacity: 1;
+        transform: translate(-50%,-50%);
+      }
+
+      .why-items, .testimonial-items {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .why-card { padding: 30px 20px; }
+      .testimonial-card { min-height: 190px; }
+      .process-items { grid-template-columns: 1fr; }
+      .pricing-items { grid-template-columns: 1fr; }
+
+      .telegram-float {
+        width: 55px;
+        height: 55px;
+        bottom: 18px;
+        left: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">یادگاران</div>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="باز کردن منو" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="mainNav">
+      <a href="#home">خانه</a>
+      <a href="#services">خدمات</a>
+      <a href="#pricing">تعرفه خدمات</a>
+      <a href="#portfolio">نمونه‌کارها</a>
+      <a href="#why-us">چرا یادگاران؟</a>
+      <a href="#testimonials">نظرات مشتریان</a>
+      <a href="#process">مراحل همکاری</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-badge">✦ طراحی خلاقانه، نتیجه حرفه‌ای</span>
+
+      <h1>
+        کسب‌وکار شما،
+        <span>یک قدم جلوتر</span>
+      </h1>
+
+      <p>
+        ما با طراحی وب‌سایت‌های مدرن و حرفه‌ای،
+        به رشد کسب‌وکار شما در دنیای دیجیتال کمک می‌کنیم.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn">شروع همکاری ←</a>
+        <a href="#portfolio" class="hero-secondary-btn">مشاهده نمونه‌کارها</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>طراحی مدرن</strong>
+          <small>متناسب با کسب‌وکار شما</small>
+        </div>
+        <div>
+          <strong>کاملاً واکنش‌گرا</strong>
+          <small>مناسب موبایل و کامپیوتر</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-frame">
+        <img class="hero-image" src="./images/workspace.jpg" alt="محیط طراحی سایت">
+      </div>
+
+      <div class="hero-floating-card">
+        <span>✦</span>
+        <div>
+          <strong>ایده تا اجرا</strong>
+          <small>تجربه‌ای متفاوت در طراحی وب</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <h2>خدمات ما</h2>
+
+    <div class="cards">
+      <div class="card">
+        <div class="service-icon" aria-hidden="true">🖥️</div>
+        <h3>طراحی سایت</h3>
+        <p>طراحی سایت‌های مدرن و زیبا</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon" aria-hidden="true">🛒</div>
+        <h3>فروشگاه اینترنتی</h3>
+        <p>ساخت فروشگاه آنلاین حرفه‌ای</p>
+      </div>
+
+      <div class="card">
+        <div class="service-icon" aria-hidden="true">⚙️</div>
+        <h3>پشتیبانی سایت</h3>
+        <p>نگهداری و بهبود سایت شما</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- تعرفه خدمات -->
+  <section class="pricing" id="pricing">
+    <h2>تعرفه خدمات یادگاران</h2>
+    <p class="pricing-subtitle">
+      برای هر کسب‌وکار، راهکاری متناسب با نیاز و هدف آن طراحی می‌کنیم.
+    </p>
+
+    <div class="pricing-items">
+
+      <div class="pricing-card">
+        <div class="pricing-icon" aria-hidden="true">👤</div>
+        <h3>طراحی سایت شخصی</h3>
+        <p class="pricing-description">
+          برای معرفی حرفه‌ای افراد، رزومه و مهارت‌ها
+        </p>
+
+        <div class="pricing-price">
+          قیمت پس از بررسی نیاز پروژه
+        </div>
+
+        <ul class="pricing-features">
+          <li>طراحی اختصاصی و زیبا</li>
+          <li>معرفی شخص و مهارت‌ها</li>
+          <li>نمایش مناسب در موبایل</li>
+          <li>امکان افزودن نمونه‌کارها</li>
+        </ul>
+
+        <a href="#contact" class="pricing-btn">درخواست مشاوره</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-icon" aria-hidden="true">🏢</div>
+        <h3>طراحی سایت شرکتی</h3>
+        <p class="pricing-description">
+          برای معرفی کسب‌وکار، خدمات و ارتباط با مشتریان
+        </p>
+
+        <div class="pricing-price">
+          قیمت پس از بررسی نیاز پروژه
+        </div>
+
+        <ul class="pricing-features">
+          <li>طراحی حرفه‌ای و اختصاصی</li>
+          <li>معرفی شرکت و خدمات</li>
+          <li>صفحات تماس و درباره ما</li>
+          <li>نمایش مناسب در موبایل</li>
+        </ul>
+
+        <a href="#contact" class="pricing-btn">درخواست مشاوره</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-icon" aria-hidden="true">🛒</div>
+        <h3>فروشگاه اینترنتی</h3>
+        <p class="pricing-description">
+          برای معرفی محصولات و فروش آنلاین
+        </p>
+
+        <div class="pricing-price">
+          قیمت پس از بررسی نیاز پروژه
+        </div>
+
+        <ul class="pricing-features">
+          <li>طراحی فروشگاه اختصاصی</li>
+          <li>صفحه معرفی محصولات</li>
+          <li>دسته‌بندی محصولات</li>
+          <li>امکان توسعه امکانات فروش</li>
+        </ul>
+
+        <a href="#contact" class="pricing-btn">درخواست مشاوره</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <h2>نمونه‌کارهای ما</h2>
+    <p>بخشی از پروژه‌های طراحی سایت ما</p>
+
+    <div class="portfolio-items">
+      <div class="portfolio-card">
+        <a href="corporate.html" aria-label="مشاهده پروژه طراحی سایت شرکتی">
+          <img src="images/corporate.jpg" alt="سایت شرکتی">
+          <span class="portfolio-view-btn">مشاهده پروژه ←</span>
+        </a>
+        <h3>طراحی سایت شرکتی</h3>
+        <p>یک وب‌سایت مدرن برای معرفی کسب‌وکار</p>
+      </div>
+
+      <div class="portfolio-card">
+        <a href="store.html" aria-label="مشاهده پروژه فروشگاه اینترنتی">
+          <img src="images/store.jpg" alt="فروشگاه اینترنتی">
+          <span class="portfolio-view-btn">مشاهده پروژه ←</span>
+        </a>
+        <h3>فروشگاه اینترنتی</h3>
+        <p>فروش آنلاین محصولات با طراحی زیبا</p>
+      </div>
+
+      <div class="portfolio-card">
+        <a href="personal.html" aria-label="مشاهده پروژه وب‌سایت شخصی">
+          <img src="images/developer.jpg" alt="وب‌سایت شخصی">
+          <span class="portfolio-view-btn">مشاهده پروژه ←</span>
+        </a>
+        <h3>وب‌سایت شخصی</h3>
+        <p>معرفی حرفه‌ای افراد و مهارت‌ها</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us" id="why-us">
+    <h2>چرا یادگاران؟</h2>
+    <p class="why-subtitle">
+      همراه شما هستیم تا حضوری حرفه‌ای و ماندگار در دنیای دیجیتال داشته باشید.
+    </p>
+
+    <div class="why-items">
+      <div class="why-card">
+        <div class="why-icon" aria-hidden="true">✨</div>
+        <h3>طراحی اختصاصی و مدرن</h3>
+        <p>
+          هر وب‌سایت با توجه به نیاز و هویت کسب‌وکار شما طراحی می‌شود
+          تا ظاهری متفاوت و حرفه‌ای داشته باشد.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon" aria-hidden="true">🤝</div>
+        <h3>پشتیبانی و همراهی</h3>
+        <p>
+          در مسیر رشد سایت تنها نیستید؛ برای نگهداری و بهبود وب‌سایت
+          در کنار شما خواهیم بود.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon" aria-hidden="true">📱</div>
+        <h3>سازگار با همه دستگاه‌ها</h3>
+        <p>
+          وب‌سایت شما در موبایل، تبلت و کامپیوتر به‌درستی نمایش داده
+          می‌شود و تجربه کاربری مناسبی دارد.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <h2>نظرات مشتریان</h2>
+    <p class="testimonials-subtitle">تجربه همکاری با یادگاران</p>
+
+    <div class="testimonial-items">
+      <div class="testimonial-card" aria-label="جایگاه نظر مشتری اول">
+        <div class="testimonial-stars" aria-label="پنج ستاره خالی">☆☆☆☆☆</div>
+        <h3 class="testimonial-name">نام مشتری</h3>
+        <p class="testimonial-text">متن نظر مشتری پس از دریافت و تأیید در این قسمت قرار می‌گیرد.</p>
+        <span class="testimonial-label">نظر مشتری تأییدشده</span>
+      </div>
+
+      <div class="testimonial-card" aria-label="جایگاه نظر مشتری دوم">
+        <div class="testimonial-stars" aria-label="پنج ستاره خالی">☆☆☆☆☆</div>
+        <h3 class="testimonial-name">نام مشتری</h3>
+        <p class="testimonial-text">متن نظر مشتری پس از دریافت و تأیید در این قسمت قرار می‌گیرد.</p>
+        <span class="testimonial-label">نظر مشتری تأییدشده</span>
+      </div>
+
+      <div class="testimonial-card" aria-label="جایگاه نظر مشتری سوم">
+        <div class="testimonial-stars" aria-label="پنج ستاره خالی">☆☆☆☆☆</div>
+        <h3 class="testimonial-name">نام مشتری</h3>
+        <p class="testimonial-text">متن نظر مشتری پس از دریافت و تأیید در این قسمت قرار می‌گیرد.</p>
+        <span class="testimonial-label">نظر مشتری تأییدشده</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- مراحل همکاری -->
+  <section class="process" id="process">
+    <h2>مراحل همکاری با یادگاران</h2>
+    <p class="process-subtitle">
+      از اولین پیام تا تحویل وب‌سایت، قدم‌به‌قدم همراه شما هستیم.
+    </p>
+
+    <div class="process-items">
+      <div class="process-card">
+        <div class="process-number">۱</div>
+        <h3>ثبت درخواست</h3>
+        <p>از طریق تلگرام با ما ارتباط می‌گیرید و درخواست خود را مطرح می‌کنید.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">۲</div>
+        <h3>مشاوره و بررسی</h3>
+        <p>نیازها و هدف کسب‌وکار شما را بررسی می‌کنیم و درباره مسیر پروژه گفت‌وگو می‌کنیم.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">۳</div>
+        <h3>طراحی و اجرا</h3>
+        <p>طراحی و پیاده‌سازی وب‌سایت متناسب با نیازهای پروژه انجام می‌شود.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">۴</div>
+        <h3>تحویل و پشتیبانی</h3>
+        <p>پس از بررسی نهایی، وب‌سایت تحویل داده می‌شود و درباره پشتیبانی هماهنگ می‌کنیم.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>با ما در ارتباط باش</h2>
+    <p>برای شروع پروژه خود با ما تماس بگیر.</p>
+
+    <form id="contactForm">
+      <input type="text" name="user_name" placeholder="نام شما" required>
+      <input type="email" name="user_email" placeholder="ایمیل شما" required>
+      <input type="tel" name="user_phone" placeholder="شماره تماس (اختیاری)">
+      <textarea name="message" placeholder="پیام شما" required></textarea>
+      <button type="submit">ارسال پیام</button>
+      <p id="formMessage"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>تمام حقوق محفوظ است © 2026</p>
+  </footer>
+
+  <!-- دکمه شناور تلگرام -->
+  <a
+    class="telegram-float"
+    href="https://t.me/Yadegaran_2011"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="ارتباط با یادگاران در تلگرام"
+  >
+    <span aria-hidden="true">➤</span>
+    <span class="telegram-tooltip">ارتباط در تلگرام</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
